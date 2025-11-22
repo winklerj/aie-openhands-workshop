@@ -1,0 +1,14 @@
+{
+  "status": "healthy",
+  "service": "outline-workflows",
+  "version": "1.0.0",
+  "timestamp": "2025-10-01T00:00:00.000Z",
+  "uptime": 0,
+  "checks": {
+    "server": {
+      "status": "pass",
+      "responseTime": 0
+    }
+  }
+}
+

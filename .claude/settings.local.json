@@ -1,0 +1,64 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:docs.dbos.dev)",
+      "WebSearch",
+      "WebFetch(domain:www.anthropic.com)",
+      "mcp__exa__get_code_context_exa",
+      "mcp__linear__list_teams",
+      "mcp__linear__list_issue_labels",
+      "mcp__linear__list_projects",
+      "mcp__linear__create_project",
+      "mcp__linear__create_issue",
+      "mcp__linear__list_issues",
+      "mcp__linear__update_issue",
+      "mcp__linear__create_comment"
+    ]
+  },
+  "enableAllProjectMcpServers": false,
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/compaction-checkpoint.sh",
+            "timeout": 30000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/add-guideline-context.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $CLAUDE_PROJECT_DIR/.claude/hooks/node-typescript/quality-check.js"
+          },
+          {
+            "type": "command",
+            "command": "bun $CLAUDE_PROJECT_DIR/.claude/hooks/ts-lsp-validator/validate-typescript.ts",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}
